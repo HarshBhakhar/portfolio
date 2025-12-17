@@ -9,7 +9,7 @@ import Experience from "./components/Experience";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import { Toaster } from "./components/ui/toaster";
-
+import Layout from "./components/Layout";
 function App() {
   useEffect(() => {
     // Smooth scrolling for anchor links
@@ -21,6 +21,7 @@ function App() {
 
   return (
     <div className="App bg-black">
+      <Layout>
       <Navigation />
       <Hero />
       <About />
@@ -30,6 +31,7 @@ function App() {
       <Contact />
       <Footer />
       <Toaster />
+    </Layout>
     </div>
   );
 }

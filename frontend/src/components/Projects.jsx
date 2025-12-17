@@ -7,7 +7,7 @@ import { Badge } from './ui/badge';
 
 const Projects = () => {
   return (
-    <section id="projects" className="py-20 bg-zinc-950 text-white">
+    <section id="projects" className="py-12 sm:py-16 lg:py-20 bg-zinc-950 text-white">
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-12">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">Featured Projects</h2>

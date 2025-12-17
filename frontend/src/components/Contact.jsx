@@ -32,7 +32,10 @@ const Contact = () => {
     setIsSubmitting(true);
     
     try {
-      const response = await axios.post(`${BACKEND_URL}/api/contact`, formData);
+      console.log("Submitting contact form:", formData);
+
+      const response = await axios.post(`http://localhost:8000/api/contact
+`, formData);
       
       toast({
         title: "Message Sent!",
@@ -47,13 +50,27 @@ const Contact = () => {
         message: ''
       });
     } catch (error) {
-      console.error('Error submitting form:', error);
-      toast({
-        title: "Error",
-        description: error.response?.data?.detail || "Failed to send message. Please try again later.",
-        variant: "destructive"
-      });
-    } finally {
+  let errorMessage = "Failed to send message. Please try again later.";
+
+  if (error.response?.data?.detail) {
+    // FastAPI validation error (array)
+    if (Array.isArray(error.response.data.detail)) {
+      errorMessage = error.response.data.detail
+        .map(err => err.msg)
+        .join(", ");
+    } else {
+      // FastAPI HTTPException (string)
+      errorMessage = error.response.data.detail;
+    }
+  }
+
+  toast({
+    title: "Error",
+    description: errorMessage,
+    variant: "destructive",
+  });
+}
+finally {
       setIsSubmitting(false);
     }
   };
@@ -93,7 +110,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 bg-zinc-950 text-white">
+    <section id="contact" className="py-12 sm:py-16 lg:py-20 bg-zinc-950 text-white">
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-12">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">Get In Touch</h2>
@@ -108,8 +125,8 @@ const Contact = () => {
               <h3 className="text-2xl font-semibold mb-6 text-white">Contact Information</h3>
               <div className="space-y-6">
                 {contactInfo.map((info, index) => (
-                  <div key={index} className="flex items-start">
-                    <div className="text-blue-500 mr-4 mt-1">
+                  <div key={index} className="flex items-start gap-4">
+                    <div className="text-blue-500 mt-1 flex-shrink-0 w-6">
                       {info.icon}
                     </div>
                     <div>

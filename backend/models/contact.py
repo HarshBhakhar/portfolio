@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, EmailStr
+from pydantic import BaseModel, Field, EmailStr,ConfigDict
 from typing import Optional
 from datetime import datetime
 import uuid
@@ -7,9 +7,10 @@ import uuid
 class ContactMessageCreate(BaseModel):
     name: str = Field(..., min_length=2, max_length=100)
     email: EmailStr
-    subject: str = Field(..., min_length=5, max_length=200)
-    message: str = Field(..., min_length=10, max_length=2000)
+    subject: str
+    message: str
 
+    model_config = ConfigDict(extra="ignore")
 
 class ContactMessage(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))

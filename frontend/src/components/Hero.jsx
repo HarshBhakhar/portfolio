@@ -25,22 +25,22 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center bg-black text-white relative overflow-hidden">
+    <section id="home" className="min-h-screen flex items-start lg:items-center justify-center bg-black text-white relative overflow-hidden">
       {/* Animated Background */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute w-96 h-96 bg-blue-500/10 rounded-full blur-3xl -top-48 -left-48 animate-pulse"></div>
         <div className="absolute w-96 h-96 bg-purple-500/10 rounded-full blur-3xl -bottom-48 -right-48 animate-pulse" style={{ animationDelay: '1s' }}></div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-20 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 py-12 sm:py-16 lg:py-20 relative z-10">
         <div className="flex flex-col items-center text-center">
           {/* Greeting */}
-          <div className="inline-block mb-4 px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-400 text-sm font-medium">
+          <div className="inline-block mt-12 sm:mt-16 lg:mt-0 mb-4 px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-400 text-sm font-medium">
             Welcome to my portfolio
           </div>
 
           {/* Name */}
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
+          <h1 className="text-5xl md:text-7xl font-bold mt-4 sm:mt-6 mb-6 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
             {personalInfo.name}
           </h1>
 

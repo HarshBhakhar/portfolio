@@ -119,7 +119,7 @@ export const education = [
     degree: "Master of Computer Application (MCA)",
     institution: "Dharmsinh Desai University",
     location: "Nadiad, India",
-    duration: "2024 - Present",
+    duration: "2024 - 2026",
     startDate: "2024",
     endDate: "Present",
     description: "Pursuing advanced studies in computer applications with focus on full-stack development and software engineering."
@@ -159,7 +159,7 @@ export const socialLinks = [
   },
   {
     name: "Email",
-    url: "mailto:harshbhakhar@gmail.com",
+    url: "https://mail.google.com/mail/?view=cm&to=harshbhakhar@gmail.com",
     icon: "mail"
   }
 ];
